@@ -1,0 +1,41 @@
+name: form-file
+
+npm::name: "@fnet/form-file"
+s::repo.url: https://github.com/fnetai/form-file.git
+
+features:
+  s::runtime.type: node
+  cli: false
+  app: false
+
+  t::dev::app: true
+
+dependencies:
+  # The frame, in its 0.2 line: one style sheet, sized for people.
+  - package: "@fnet/react-layout-asya"
+    version: "^0.2.5"
+
+  # For the tests only: a DOM to draw into.
+  - package: jsdom
+    version: "^26"
+    dev: true
+
+commands:
+  test:
+    description: Run the tests on the built package, in a DOM (build first)
+    usage: frun test
+    steps:
+      - node --test tests/*.test.mjs
+
+  look:
+    description: Build the demo page and serve it; ?show=one, many, picture
+    usage: frun look
+    steps:
+      - fnode build --ftag dev
+      - bunx serve .workspace/dist/app/esm
+
+  deploy:
+    description: Publish the package to the registry
+    usage: frun deploy
+    steps:
+      - fnode deploy
