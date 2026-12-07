@@ -74,7 +74,15 @@ export default (props) => {
   const most = multiple ? (input.max !== undefined ? Number(input.max) : Infinity) : 1;
   const largest = bytesOf(input.maxSize);
 
-  const [files, setFiles] = React.useState([]);
+  // What the form answered before (input.value: its own answer, one or a list): those files
+  // are there to start with. So a person who comes back to the question finds them, and a
+  // flow that keeps its screens gives the answer back this way.
+  const startWith = () => (Array.isArray(input.value) ? input.value : [input.value])
+    .map(item => item?.file)
+    .filter(file => file && typeof file.name === 'string')
+    .slice(0, most);
+
+  const [files, setFiles] = React.useState(startWith);
   const [told, setTold] = React.useState();
   const [over, setOver] = React.useState(false);
   const picker = React.useRef(null);

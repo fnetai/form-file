@@ -32,7 +32,7 @@ The person picks from the device or drops a file on the form. The form sends the
 nowhere: the answer is the file itself, and where it goes is the flow's business. It is the
 frame of a screen (`@fnet/react-layout-asya`) with a place to choose a file in it.
 
-The documents describe `@fnet/form-file` 0.1.1, the first release, on
+The documents describe `@fnet/form-file` 0.1.2, on
 `@fnet/react-layout-asya` 0.2.5, built with the Flownet CLI after 1.28.0.
 
 ## Documents
