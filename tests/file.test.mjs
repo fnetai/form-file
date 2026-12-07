@@ -124,3 +124,25 @@ test('other words, and a change is told to the flow', async () => {
   assert.equal(changes.at(-1), 'a.txt');
   await screen.remove();
 });
+
+test('the answer it gave before is there to start with: one file, or several', async () => {
+  const cv = file('cv.pdf', 'application/pdf', 2048);
+  let { answers, screen } = await show({ required: true, value: { name: 'cv.pdf', size: 2048, type: 'application/pdf', file: cv } });
+  assert.deepEqual(listed(), ['cv.pdf2 KB']);
+  await ok();
+  assert.equal(answers[0].file, cv, 'sent again as it is, without choosing');
+  await screen.remove();
+
+  const [a, b, c] = [file('a.png', 'image/png'), file('b.png', 'image/png'), file('c.png', 'image/png')];
+  ({ answers, screen } = await show({ multiple: true, max: 2, value: [a, b, c].map(one => ({ name: one.name, size: one.size, type: one.type, file: one })) }));
+  assert.equal(listed().length, 2, 'not more than the most');
+  await click(q('[data-remove]'));
+  await ok();
+  assert.deepEqual(answers[0].map(one => one.file), [b]);
+  await screen.remove();
+
+  // What is not an answer of this form (a text, an answer that lost its file as JSON) is no file.
+  ({ screen } = await show({ multiple: true, value: ['cv.pdf', { name: 'cv.pdf', size: 1, type: '', file: {} }, null] }));
+  assert.deepEqual(listed(), []);
+  await screen.remove();
+});

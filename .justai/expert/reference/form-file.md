@@ -30,6 +30,7 @@ queries:
   - "How do I limit the size of a file in a form?"
   - "How do I let people choose several files?"
   - "Which Typeform question type does form-file cover?"
+  - "Are the chosen files still there when a person goes back to the file question?"
 
   # Noun/keyword phrases
   - "@fnet/form-file"
@@ -56,7 +57,7 @@ queries:
 
 # `@fnet/form-file`
 
-The reference for `@fnet/form-file` 0.1.1, the first release, on `@fnet/react-layout-asya`
+The reference for `@fnet/form-file` 0.1.2, on `@fnet/react-layout-asya`
 0.2.5, built with the Flownet CLI after 1.28.0. Each statement about what the form does is a
 test in `tests/file.test.mjs`, which gives files to the form in a DOM as the dialog of a
 browser and a drop would. The dialog of a real browser and a real drop were not tried (see
@@ -132,6 +133,7 @@ that sends the file to a server stands where `read` stands here, and gets the sa
 | `labels` | the words the form says itself: `choose` (`Choose a file`), `chooseMany` (`Choose files`), `drop` (`or drop it here`), `dropMany` (`or drop them here`), `remove` (`Remove {name}`) |
 | `messages` | the words to say: `required`, `type`, `size`, `max` |
 | `hint` | the words beside the button, or `false` for none |
+| `value` | the answer this form gave before, one or a list: its files are there to start with (from 0.1.2) |
 | `onChange` | called with `{ value }`, the answer, when it changes |
 
 The other props are those of the frame: `title`, `description`, `controls`, `progress` and
@@ -199,8 +201,10 @@ Read from the markup; a screen reader was not run.
 - **No picture of the file** that was chosen, and no progress: there is nothing in progress
   until a step of the flow sends the file.
 - **The whole size of several files** is not limited, only each one.
-- **A file cannot be given to start with**: a flow has no `File` to give, so there is no
-  `value`.
+- **A file to start with is one the form gave before.** `input.value` takes the answer of
+  this form (with its `file`), so that a person who comes back to the question finds what
+  was chosen: a flow with `features: back: true` gives it back that way. A flow has no
+  other `File` to give; a name or an address is not a file, and is left out.
 - Not measured: the dialog of a real browser, a real drop, the camera of a phone, a screen
   reader. Choosing and dropping are tested with events in a DOM.
 
