@@ -229,4 +229,4 @@ Chrome at 390×844, 320×568 and 1280×800, empty and with files; not gone throu
 ## Tests
 
 `fnode build`, then `frun test`: `tests/file.test.mjs` runs on the built package with React
-and a DOM (jsdom) from `.workspace`.
+and a DOM (jsdom) from the workspace of the project, where `frun test` runs them.

@@ -25,14 +25,14 @@ commands:
     description: Run the tests on the built package, in a DOM (build first)
     usage: frun test
     steps:
-      - node --test tests/*.test.mjs
+      - fnode node --test ../tests/*.test.mjs
 
   look:
     description: Build the demo page and serve it; ?show=one, many, picture
     usage: frun look
     steps:
       - fnode build --ftag dev
-      - bunx serve .workspace/dist/app/esm
+      - fnode app
 
   deploy:
     description: Publish the package to the registry
